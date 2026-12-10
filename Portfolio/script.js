@@ -1,11 +1,10 @@
 const heroArt = document.querySelector("#hero-art");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(pointer: fine)");
+const nav = document.querySelector(".nav-shell");
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
 const sectionLinks = [...document.querySelectorAll(".nav-links [data-section-link]")];
-const scrollLinks = [
-  ...sectionLinks,
-  document.querySelector('.nav-cta[href^="#"]'),
-].filter(Boolean);
 const navSections = [...document.querySelectorAll("[data-nav-section]")];
 
 const updateActiveSection = () => {
@@ -20,7 +19,7 @@ const updateActiveSection = () => {
   );
   const activeSection = passedSections[passedSections.length - 1];
 
-  for (const link of scrollLinks) {
+  for (const link of sectionLinks) {
     if (activeSection && link.hash === `#${activeSection.id}`) {
       link.setAttribute("aria-current", "location");
     } else {
@@ -28,6 +27,46 @@ const updateActiveSection = () => {
     }
   }
 };
+
+const closeNavigation = () => {
+  if (!navToggle || !navLinks) return;
+
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.setAttribute("aria-label", "Open navigation");
+  navLinks.classList.remove("is-open");
+};
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") !== "true";
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation",
+    );
+    navLinks.classList.toggle("is-open", isOpen);
+  });
+
+  navLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeNavigation();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target)) closeNavigation();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      navToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      closeNavigation();
+      navToggle.focus();
+    }
+  });
+
+  window.matchMedia("(max-width: 820px)").addEventListener("change", closeNavigation);
+}
 
 for (const link of sectionLinks) {
   link.addEventListener("click", (event) => {
@@ -49,26 +88,8 @@ for (const link of sectionLinks) {
 if (sectionLinks.length && navSections.length) {
   window.addEventListener("scroll", updateActiveSection, { passive: true });
   window.addEventListener("resize", updateActiveSection);
+  window.addEventListener("popstate", updateActiveSection);
   updateActiveSection();
-}
-
-const copyEmailButton = document.querySelector("[data-copy-email]");
-const copyStatus = document.querySelector(".copy-status");
-
-if (copyEmailButton && copyStatus) {
-  copyEmailButton.addEventListener("click", async () => {
-    try {
-      if (!navigator.clipboard) {
-        throw new Error("Clipboard access is unavailable in this browser.");
-      }
-
-      await navigator.clipboard.writeText("patidarritesh73@gmail.com");
-      copyStatus.textContent = "Email copied to clipboard.";
-    } catch {
-      copyStatus.textContent =
-        "Could not copy automatically. Use the Email Ritesh button instead.";
-    }
-  });
 }
 
 if (heroArt && !reducedMotion.matches && finePointer.matches) {
