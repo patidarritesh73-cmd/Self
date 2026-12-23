@@ -4,7 +4,7 @@ A personal developer portfolio website showcasing my skills, projects, education
 
 ## About Me
 
-I am a B.Tech Computer Science graduate interested in Frontend Development and MERN Stack Development. I enjoy building responsive and user-friendly web applications.
+I am a B.Tech Computer Science and Engineering candidate with practical experience in React.js and full-stack project development. I enjoy building responsive web applications and integrating frontend interfaces with REST APIs.
 
 ## Features
 
@@ -26,12 +26,13 @@ I am a B.Tech Computer Science graduate interested in Frontend Development and M
 
 ### CareerConnect
 
-A job management and recruitment dashboard built using React and Node.js.
+A full-stack job portal built using React.js, Node.js, Express.js, and MongoDB.
 
 **Features:**
-- Job and candidate management
-- CRUD operations
-- Job search and filtering
+- Candidate and recruiter authentication
+- JWT authentication and role-based access
+- Job browsing, job management, saved jobs, and applications
+- Application tracking
 - REST API integration
 
 **Live Demo:** https://career-route-frontend.vercel.app/
@@ -40,7 +41,7 @@ A job management and recruitment dashboard built using React and Node.js.
 
 ## Certificates
 
-- IBM Web Development – IBM Skills Network
+- IBMCEP PBELWMM221IN Certificate – IBM Skills Network
 - Database Management System – NPTEL, IIT Kharagpur
 - Soft Skills – NPTEL, IIT Roorkee
 

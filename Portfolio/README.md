@@ -20,7 +20,7 @@ Portfolio/
     nptel-soft-skills.pdf
 ```
 
-The site includes an introduction, education status, categorized technical skills, selected projects, certificates, resume download, and contact links. The resume and certificate PDFs are local assets linked from the page.
+The site includes Ritesh Patidar's verified professional profile, education status, categorized technical skills, CareerConnect, Smart Expense Manager, Social Media Application, internship, certifications, resume download, and contact links. The latest resume and certificate PDFs are local assets linked from the page.
 
 ## Deploy to Vercel
 
